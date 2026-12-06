@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Nur ein BEISPIEL, kein Original und nicht der auf unserem Stick verwendete Stand.
+# Mögliches Layout: Datei liegt auf dem SystemRescue-Stick neben dem entpackten
+# saiyaku-athena-Paket (hier: <Stick>/unlock/saiyaku-athena/).
+# Es wechselt ins Paketverzeichnis und startet den Unlock. Der Haftungsausschluss (YES)
+# kommt vom Upstream-Skript selbst.
+set -euo pipefail
+
+BASE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$BASE/unlock/saiyaku-athena"
+
+# Je nach Paketversion heißt das Skript meta-step.sh (siehe XDA-Thread).
+exec bash ./meta-step.sh
